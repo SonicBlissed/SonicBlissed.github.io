@@ -119,9 +119,8 @@
   'use strict';
   var PACKAGE = 'com.neusapl.ne_usapl_app';
   var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
-  // The App Store page of the app, e.g. https://apps.apple.com/app/id0000000000.
-  // While empty, iPhones get no store button.
-  var APP_STORE_URL = '';
+  // The App Store page of the app. If empty, iPhones get no store button.
+  var APP_STORE_URL = 'https://apps.apple.com/app/id6814644927';
 
   var params = new URLSearchParams(location.search);
   var match = /nusapl-v1-([0-9a-fA-F]{60})(?![0-9a-fA-F])/.exec(params.get('c') || '');

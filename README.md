@@ -9,9 +9,11 @@ what makes a theme QR code open the app.
   button that opens the app, and the store link.
 - `.well-known/assetlinks.json` tells Android the app may open these links.
   It must list the SHA-256 fingerprint of every certificate the app is
-  signed with: the upload key (listed) and the Play app signing key (Play
-  Console, App integrity, App signing). Without the Play one, links from a
-  Play install open the page instead of the app.
+  signed with. Both are listed: the Play app signing key, which Play
+  installs carry (print it with `dart run play_publisher:signing_cert` in
+  `scripts/play_publisher`), and the upload key, which release builds made
+  on a PC carry. Without the Play one, links from a Play install open the
+  page instead of the app.
 - `.well-known/apple-app-site-association` does the same for iOS, by team
   id and bundle id.
 - `.nojekyll` keeps GitHub Pages from skipping the `.well-known` folder.
