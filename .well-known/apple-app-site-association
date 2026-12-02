@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["93C6H4UVXG.com.neusapl.neUsaplApp"],
+        "components": [
+          { "/": "/ne-usapl/theme" },
+          { "/": "/ne-usapl/theme/*" }
+        ]
+      }
+    ]
+  }
+}

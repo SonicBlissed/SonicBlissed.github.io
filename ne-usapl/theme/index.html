@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NE USAPL theme</title>
+<style>
+  :root {
+    --bg: #faf8f2; --card: #ffffff; --text: #1a1a1a; --muted: #666666;
+    --line: #e0ddd5; --brand: #cc0000; --on-brand: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212; --card: #1e1e1e; --text: #f0f0f0; --muted: #a0a0a0;
+      --line: #333333;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 420px; margin: 0 auto; padding: 28px 16px 40px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase; margin: 0 0 4px;
+  }
+  h1 { font-size: 24px; line-height: 1.2; margin: 0 0 18px; overflow-wrap: anywhere; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  [hidden] { display: none !important; }
+
+  /* The theme, drawn the way the app's customizer previews it. */
+  .preview { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 20px; }
+  .bar { padding: 12px 14px; font-weight: 700; }
+  .page { padding: 10px; display: grid; gap: 8px; }
+  .match { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid; }
+  .strip { width: 5px; flex: none; }
+  .match-body { padding: 9px 12px; min-width: 0; }
+  .match-title { font-size: 13px; font-weight: 700; }
+  .match-sub { font-size: 11px; font-weight: 700; display: flex; gap: 6px; align-items: center; margin-top: 3px; }
+  .chip { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px; }
+
+  .btn {
+    display: block; width: 100%; padding: 15px 16px; border-radius: 10px;
+    font: inherit; font-weight: 600; text-align: center; text-decoration: none;
+    cursor: pointer; border: 1px solid var(--brand); margin-bottom: 10px;
+  }
+  .btn.primary { background: var(--brand); color: var(--on-brand); }
+  .btn.plain { background: transparent; color: var(--brand); }
+  h2 { font-size: 15px; margin: 26px 0 8px; }
+  .code {
+    display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  }
+  .code code {
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; font: 12px ui-monospace, Menlo, Consolas, monospace;
+  }
+  .code button {
+    flex: none; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 12px;
+    border-radius: 6px; border: 1px solid var(--line); background: transparent;
+    color: var(--text); cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<main>
+  <section id="theme" hidden>
+    <p class="eyebrow">NE USAPL theme</p>
+    <h1 id="name">Shared theme</h1>
+
+    <div class="preview" id="preview" aria-hidden="true">
+      <div class="bar" id="pv-bar">History</div>
+      <div class="page" id="pv-page">
+        <div class="match">
+          <div class="strip" id="pv-win"></div>
+          <div class="match-body">
+            <div class="match-title">The G.O.A.T vs. PPA</div>
+            <div class="match-sub"><span>+108 match points</span><span class="chip">2&amp;8</span></div>
+          </div>
+        </div>
+        <div class="match">
+          <div class="strip" id="pv-loss"></div>
+          <div class="match-body">
+            <div class="match-title">The G.O.A.T vs. Shark'Em</div>
+            <div class="match-sub"><span>+42 match points</span><span class="chip">2&amp;8</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="on-phone" hidden>
+      <a class="btn primary" id="open">Open in the NE USAPL app</a>
+      <p class="muted">Nothing happens? Update the app, or get it below.</p>
+      <a class="btn plain" id="store" target="_blank" rel="noopener" hidden></a>
+    </div>
+    <p id="on-desktop" hidden>Open this link on a phone with the NE USAPL app to add the theme.</p>
+
+    <h2>Or paste the code</h2>
+    <p class="muted">In the app: Settings, Customize Theme, New Preset, Import / Export, Import.</p>
+    <div class="code">
+      <code id="code"></code>
+      <button type="button" id="copy">Copy</button>
+    </div>
+  </section>
+
+  <section id="none" hidden>
+    <p class="eyebrow">NE USAPL theme</p>
+    <h1>No theme in this link</h1>
+    <p>The link is incomplete. Ask for the QR code or link again from
+      Customize Theme in the NE USAPL app.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var PACKAGE = 'com.neusapl.ne_usapl_app';
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+  // The App Store page of the app, e.g. https://apps.apple.com/app/id0000000000.
+  // While empty, iPhones get no store button.
+  var APP_STORE_URL = '';
+
+  var params = new URLSearchParams(location.search);
+  var match = /nusapl-v1-([0-9a-fA-F]{60})(?![0-9a-fA-F])/.exec(params.get('c') || '');
+  if (!match) {
+    document.getElementById('none').hidden = false;
+    return;
+  }
+  var code = 'nusapl-v1-' + match[1].toUpperCase();
+  var name = (params.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+
+  // Same order as AppColors.toShareCode() in the app.
+  var keys = ['primary', 'background', 'surface', 'textDark', 'textMuted',
+              'divider', 'win', 'loss', 'chip', 'onPrimary'];
+  var c = {};
+  keys.forEach(function (k, i) { c[k] = '#' + match[1].substr(i * 6, 6); });
+
+  var el = function (id) { return document.getElementById(id); };
+  if (name) {
+    el('name').textContent = name;
+    document.title = name + ' · NE USAPL theme';
+  }
+  el('pv-bar').style.cssText = 'background:' + c.primary + ';color:' + c.onPrimary;
+  el('pv-page').style.background = c.background;
+  el('pv-win').style.background = c.win;
+  el('pv-loss').style.background = c.loss;
+  document.querySelectorAll('.match').forEach(function (m) {
+    m.style.cssText = 'background:' + c.surface + ';border-color:' + c.divider;
+  });
+  document.querySelectorAll('.match-title, .chip').forEach(function (t) { t.style.color = c.textDark; });
+  document.querySelectorAll('.match-sub').forEach(function (t) { t.style.color = c.textMuted; });
+  document.querySelectorAll('.chip').forEach(function (t) { t.style.background = c.chip; });
+
+  var query = 'c=' + code + (name ? '&n=' + encodeURIComponent(name) : '');
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (android || ios) {
+    // Android: opens the app, or its Play page when the app is missing.
+    el('open').href = android
+        ? 'intent://theme?' + query + '#Intent;scheme=neusapl;package=' + PACKAGE +
+          ';S.browser_fallback_url=' + encodeURIComponent(PLAY_URL) + ';end'
+        : 'neusapl://theme?' + query;
+    var storeUrl = android ? PLAY_URL : APP_STORE_URL;
+    if (storeUrl) {
+      el('store').href = storeUrl;
+      el('store').textContent = android ? 'Get it on Google Play' : 'Get it on the App Store';
+      el('store').hidden = false;
+    }
+    el('on-phone').hidden = false;
+  } else {
+    el('on-desktop').hidden = false;
+  }
+
+  el('code').textContent = code;
+  el('copy').addEventListener('click', function () {
+    var done = function () {
+      el('copy').textContent = 'Copied';
+      setTimeout(function () { el('copy').textContent = 'Copy'; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () {});
+    }
+  });
+
+  el('theme').hidden = false;
+})();
+</script>
+</body>
+</html>

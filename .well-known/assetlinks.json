@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.neusapl.ne_usapl_app",
+      "sha256_cert_fingerprints": [
+        "18:B3:38:4C:31:15:48:B9:05:CE:81:81:94:BB:76:56:0C:C4:95:18:0A:66:A2:BB:C6:34:65:8A:F3:F4:C5:FB"
+      ]
+    }
+  }
+]
